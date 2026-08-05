@@ -8,7 +8,7 @@ const mergeSort = (collection: Bar[]) => {
   // if collection is 1 index or fewer, it's sorted
   if (collection.length <= 1) return animations;
   // create a copy of collection
-  let collCopy = [...collection];
+  const collCopy = [...collection];
   // splits and swaps the arrays, also creates midIdx pointer
   mergeSortHelper(collection, 0, collection.length - 1, collCopy, animations);
   // returns collection of animations
@@ -20,7 +20,7 @@ function mergeSortHelper(
   startIdx: number,
   endIdx: number,
   collCopy: Bar[],
-  animations: Animations
+  animations: Animations,
 ) {
   // if startIdx equals endIdx, return
   if (startIdx === endIdx) return;
@@ -39,7 +39,7 @@ function mergeArrays(
   midIdx: number,
   endIdx: number,
   collCopy: Bar[],
-  animations: Animations
+  animations: Animations,
 ) {
   // beginning of left portion of collection
   let i = startIdx;

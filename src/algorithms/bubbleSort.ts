@@ -14,8 +14,8 @@ const bubbleSort = async (collection: Bar[]) => {
     swap = false;
     for (let i = 0; i < collection.length - 1 - counter; i++) {
       // change color of two indeces that are being compared
-      let { value: a } = collection[i];
-      let { value: b } = collection[i + 1];
+      const { value: a } = collection[i];
+      const { value: b } = collection[i + 1];
       collection[i] = { value: a, color: COLORS.COMPARE };
       collection[i + 1] = { value: b, color: COLORS.COMPARE };
 
@@ -26,15 +26,15 @@ const bubbleSort = async (collection: Bar[]) => {
       if (collection[i].value > collection[i + 1].value) {
         swap = true;
         // swap indeces
-        let { value, color } = collection[i];
-        let { value: tempValue } = collection[i + 1];
+        const { value, color } = collection[i];
+        const { value: tempValue } = collection[i + 1];
         collection[i + 1] = { value, color };
         collection[i] = { value: tempValue, color };
       }
 
       // change colors back to primary and set the final index color to sorted
-      let { value: newA } = collection[i];
-      let { value: newB } = collection[i + 1];
+      const { value: newA } = collection[i];
+      const { value: newB } = collection[i + 1];
       collection[i] = { value: newA, color: COLORS.PRIMARY };
       collection[i + 1] = { value: newB, color: COLORS.SORTED };
     }

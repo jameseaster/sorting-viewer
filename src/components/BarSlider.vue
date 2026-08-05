@@ -3,11 +3,11 @@
     <p>Size</p>
     <div class="slider">
       <Slider
+        v-model="sliderValue"
         :min="min"
         :step="step"
         :max="maxSize"
         class="w-14rem"
-        v-model="sliderValue"
       />
     </div>
     <p>{{ sliderValue }}</p>

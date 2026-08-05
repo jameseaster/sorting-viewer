@@ -14,9 +14,10 @@
 import { ref } from "vue";
 import { THEMES } from "@/utils/constants";
 
-// State: the app starts in light mode with no ".dark" class on the root.
-const isDark = ref(false);
-const icon = ref(THEMES.LIGHT.icon);
+// State derives from the root element's ".dark" class, which index.html sets
+// as the default theme, so the icon matches the theme on first paint.
+const isDark = ref(document.documentElement.classList.contains("dark"));
+const icon = ref(isDark.value ? THEMES.DARK.icon : THEMES.LIGHT.icon);
 
 // PrimeVue's darkModeSelector watches for a ".dark" class on the root element,
 // so toggling that class is all it takes to flip the whole UI theme.

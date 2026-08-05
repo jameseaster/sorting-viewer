@@ -27,6 +27,7 @@ Full modernization of the toolchain, dependencies, and theming.
   old stylesheet-mutation hack.
 - Renamed the PrimeVue `Dropdown` component to `Select` (the v4 rename).
 - Migrated the design-token CSS variables to their v4 (`--p-*`) names.
+- Defaulted the app to dark mode and an initial dataset of 60 bars.
 - Upgraded Vue 3.2 to 3.5, Vite 4 to 8, and `@vitejs/plugin-vue`, `vue-tsc`,
   `@vue/tsconfig`, `@types/node`, and `primeicons` to their latest versions.
 - Replaced the unmaintained `npm-run-all` with `npm-run-all2`.

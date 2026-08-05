@@ -11,20 +11,20 @@ const heapSort = async (collection: Bar[]) => {
     // siftDown first value, leaving max at the end
     siftDown(0, endIdx - 1, collection);
     // change the color of the endIdx, its in its sorted position
-    let { value } = collection[endIdx];
+    const { value } = collection[endIdx];
     collection[endIdx] = { value, color: COLORS.SORTED };
     // pauses the event loop to better visualize the algo
     await new Promise((resolve) => setTimeout(resolve, 80));
   }
   // change the color of the first, its in its sorted position
-  let { value } = collection[0];
+  const { value } = collection[0];
   collection[0] = { value, color: COLORS.SORTED };
   return collection;
 };
 
 const buildMaxHeap = (collection: Bar[]) => {
   // find last parent index
-  let lastParentIdx = Math.floor((collection.length - 2) / 2);
+  const lastParentIdx = Math.floor((collection.length - 2) / 2);
   // sift down each parent
   for (let curParIdx = lastParentIdx; curParIdx >= 0; curParIdx--) {
     siftDown(curParIdx, collection.length - 1, collection);
@@ -40,7 +40,7 @@ const siftDown = (currentIdx: number, endIdx: number, collection: Bar[]) => {
   // only continue if childOneIdx is less <= endIdx
   while (childOneIdx <= endIdx) {
     // find childTwoIdx, must be >= endIdx
-    let childTwoIdx = endIdx >= currentIdx * 2 + 2 ? currentIdx * 2 + 2 : -1;
+    const childTwoIdx = endIdx >= currentIdx * 2 + 2 ? currentIdx * 2 + 2 : -1;
     // find the child with the greater value
     if (
       childTwoIdx !== -1 &&
@@ -67,8 +67,8 @@ const siftDown = (currentIdx: number, endIdx: number, collection: Bar[]) => {
 
 // swap the values
 const swap = async (a: number, b: number, collection: Bar[]) => {
-  let { value: aVal, color: aCol } = collection[a];
-  let { value: bVal, color: bCol } = collection[b];
+  const { value: aVal, color: aCol } = collection[a];
+  const { value: bVal, color: bCol } = collection[b];
   collection[a] = { value: bVal, color: aCol };
   collection[b] = { value: aVal, color: bCol };
 };
@@ -77,11 +77,11 @@ const swap = async (a: number, b: number, collection: Bar[]) => {
 const colorLevels = (collection: Bar[], endIdx: number) => {
   collection.forEach((num, index) => {
     if (index === 0) {
-      let { value } = num;
+      const { value } = num;
       collection[index] = { value, color: COLORS.PRIMARY_LIGHT };
     } else if (index > 0 && index < endIdx) {
-      let level = 1 + Math.floor(Math.log(index + 1) / Math.log(2));
-      let { value } = num;
+      const level = 1 + Math.floor(Math.log(index + 1) / Math.log(2));
+      const { value } = num;
       collection[index] = { value, color: HEAP_COLOR_LEVELS[level - 1] };
     }
   });

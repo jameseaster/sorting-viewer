@@ -11,8 +11,8 @@ const insertionSort = async (collection: Bar[]) => {
     let j = i;
 
     // highlight the values that are being compared
-    let { value: a } = collection[j];
-    let { value: b } = collection[j - 1];
+    const { value: a } = collection[j];
+    const { value: b } = collection[j - 1];
     collection[j] = { value: a, color: COLORS.COMPARE };
     collection[j - 1] = { value: b, color: COLORS.COMPARE };
 
@@ -22,14 +22,14 @@ const insertionSort = async (collection: Bar[]) => {
     // If the second value is greater than the first
     while (j > 0 && collection[j].value < collection[j - 1].value) {
       // swap the values
-      let { value: a } = collection[j];
-      let { value: b } = collection[j - 1];
+      const { value: a } = collection[j];
+      const { value: b } = collection[j - 1];
       collection[j] = { value: b, color: COLORS.SORTED };
       collection[j - 1] = { value: a, color: COLORS.COMPARE };
 
       // highlight the next value to compare to
       if (collection[j - 2]) {
-        let { value } = collection[j - 2];
+        const { value } = collection[j - 2];
         collection[j - 2] = { value, color: COLORS.COMPARE };
       }
 
@@ -44,11 +44,11 @@ const insertionSort = async (collection: Bar[]) => {
 
     // sets colors to sorted
     if (collection[j]) {
-      let { value: a } = collection[j];
+      const { value: a } = collection[j];
       collection[j] = { value: a, color: COLORS.SORTED };
     }
     if (collection[j - 1]) {
-      let { value: b } = collection[j - 1];
+      const { value: b } = collection[j - 1];
       collection[j - 1] = { value: b, color: COLORS.SORTED };
     }
   }

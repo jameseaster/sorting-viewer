@@ -13,7 +13,7 @@
  */
 
 export const manuallyUpdateTheme = (isLight: boolean) => {
-  const bodyEl = document.getElementById("app") as any;
+  const bodyEl = document.getElementById("app") as HTMLElement;
   bodyEl.style.setProperty("--surface-a", isLight ? "#2a323d" : "#ffffff");
   bodyEl.style.setProperty("--primary-color", isLight ? "#8dd0ff" : "#007bff");
   bodyEl.style.setProperty("--text-color", isLight ? "#ffffffde" : "#212529");
@@ -35,7 +35,7 @@ export const manuallyUpdateTheme = (isLight: boolean) => {
   changeStyle(
     "p-dropdown",
     "border",
-    isLight ? "1px solid #3f4b5b" : "1px solid #ced4da"
+    isLight ? "1px solid #3f4b5b" : "1px solid #ced4da",
   );
 
   document.styleSheets[0].insertRule(
@@ -43,14 +43,14 @@ export const manuallyUpdateTheme = (isLight: boolean) => {
       color: ${isLight ? "#151515" : "#ffffff"} !important;
       background: ${isLight ? "#8dd0ff" : "#007bff"} !important;
     }`,
-    document.styleSheets[0].cssRules.length
+    document.styleSheets[0].cssRules.length,
   );
   document.styleSheets[0].insertRule(
     `.p-dropdown-panel .p-dropdown-items .p-dropdown-item:not(.p-highlight):not(.p-disabled):hover {
       color: ${isLight ? "#ffffffde" : "#212529"} !important;
       background: ${isLight ? "#343b46" : "#e9ecef"} !important;
     }`,
-    document.styleSheets[0].cssRules.length
+    document.styleSheets[0].cssRules.length,
   );
   document.styleSheets[0].insertRule(
     `.p-dropdown-item {
@@ -58,7 +58,7 @@ export const manuallyUpdateTheme = (isLight: boolean) => {
       background: ${isLight ? "#2a323d" : "#ffffff"} !important;
       padding: 0.5rem 1.5rem !important;
     }`,
-    document.styleSheets[0].cssRules.length
+    document.styleSheets[0].cssRules.length,
   );
   document.styleSheets[0].insertRule(
     `.p-dropdown-panel {
@@ -66,13 +66,13 @@ export const manuallyUpdateTheme = (isLight: boolean) => {
       background: ${isLight ? "#343b46" : "#ffffff"} !important;
       border: ${isLight ? "1px solid #3f4b5b" : "1px solid #ced4da"} !important;
     }`,
-    document.styleSheets[0].cssRules.length
+    document.styleSheets[0].cssRules.length,
   );
   document.styleSheets[0].insertRule(
     `.p-dropdown-items-wrapper {
       border-radius: 4px;
     }`,
-    document.styleSheets[0].cssRules.length
+    document.styleSheets[0].cssRules.length,
   );
 };
 

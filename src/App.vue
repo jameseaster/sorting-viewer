@@ -1,4 +1,3 @@
-
 <script setup lang="ts">
 import Data from "./components/Data.vue";
 import Header from "./components/Header.vue";
@@ -63,17 +62,19 @@ const merge = async () => {
 };
 
 const animate = async (animations: Animations) => {
-  for (let todo of animations) {
+  for (const todo of animations) {
     if (lastAlgo.value !== ALGORITHMS.MERGE) break;
 
-    const isComparativeAnimation = (animation: Compare | Overwrite): animation is Compare => {
+    const isComparativeAnimation = (
+      animation: Compare | Overwrite,
+    ): animation is Compare => {
       return animation.action === "compare";
     };
 
     if (isComparativeAnimation(todo)) {
       // changes the color of the two indexes being compared
-      let { value: val1, color: col1 } = bars.value[todo.idx1];
-      let { value: val2, color: col2 } = bars.value[todo.idx2];
+      const { value: val1, color: col1 } = bars.value[todo.idx1];
+      const { value: val2, color: col2 } = bars.value[todo.idx2];
       bars.value[todo.idx1] = { value: val1, color: COLORS.COMPARE };
       bars.value[todo.idx2] = { value: val2, color: COLORS.COMPARE };
       // pauses the event loop to better visualize the algo
@@ -96,7 +97,7 @@ const animate = async (animations: Animations) => {
   <Header />
   <Data />
   <Controls
-    :isSorting="isSorting"
+    :is-sorting="isSorting"
     @heap="heap"
     @quick="quick"
     @merge="merge"

@@ -24,7 +24,7 @@ export function useBarCount() {
     lastAlgo.value = "";
     bars.value = [];
     for (let i = 0; i < quantity.value; i++) {
-      let value = Math.round(Math.random() * 280) + 20;
+      const value = Math.round(Math.random() * 280) + 20;
       bars.value.push({ value, color: COLORS.PRIMARY });
     }
     isSorting.value = false;

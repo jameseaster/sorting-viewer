@@ -8,10 +8,10 @@
     <!-- Algorithm Selector -->
     <div class="dropdown-container">
       <Dropdown
-        class="dropdown"
         v-model="selected"
+        class="dropdown"
         :options="options"
-        optionLabel="text"
+        option-label="text"
         placeholder="Select Algorithm"
       />
     </div>
@@ -44,9 +44,9 @@
 
     <!-- Description -->
     <Dialog
+      v-model:visible="visible"
       modal
       :header="selected.text"
-      v-model:visible="visible"
       :breakpoints="constants.DESCRIPTION_BPS"
     >
       <Info :name="selected.value" />
@@ -86,7 +86,11 @@ const toggleShowInfo = () => {
 // Fire selected algorithm
 const handleClick = (selected: MenuOption) => {
   const { value } = selected;
-  value === constants.ALGORITHMS.EMPTY ? createToast() : emit(value);
+  if (value === constants.ALGORITHMS.EMPTY) {
+    createToast();
+  } else {
+    emit(value);
+  }
 };
 
 // Create toast notification

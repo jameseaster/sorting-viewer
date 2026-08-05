@@ -4,12 +4,12 @@
     rounded
     :icon="icon"
     class="theme-icon"
-    @click="toggleTheme"
     style="margin-left: auto"
+    @click="toggleTheme"
   />
 </template>
 
-<script setup lang='ts'>
+<script setup lang="ts">
 // Imports
 import { THEMES } from "@/utils/constants";
 import { ref, onMounted } from "vue";

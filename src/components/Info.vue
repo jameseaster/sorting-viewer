@@ -4,11 +4,11 @@
 
 <script setup lang="ts">
 // Imports
-import { computed } from "@vue/runtime-core";
+import { computed } from "vue";
 import { ALGO_INFO, ALGORITHMS } from "@/utils/constants";
 
 // Props
-const props = withDefaults(defineProps<{ name: string }>(), {
+const props = withDefaults(defineProps<{ name?: string }>(), {
   name: ALGORITHMS.EMPTY,
 });
 

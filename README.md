@@ -26,10 +26,22 @@ Install dependencies:
 npm install
 ```
 
-Start local server
+Start the local dev server:
 
 ```bash
 npm run dev
+```
+
+Other useful scripts:
+
+```bash
+npm run build         # type-check and build for production
+npm run type-check    # run vue-tsc
+npm run lint          # run ESLint
+npm run format        # format with Prettier
+npm run format:check  # check formatting
+npm run test          # run Vitest in watch mode
+npm run test:run      # run Vitest once
 ```
 
 ## Resources
@@ -37,3 +49,7 @@ npm run dev
 - [Vue 3](https://vuejs.org/)
 - [PrimeVue](https://primevue.org/)
 - [TypeScript](https://www.typescriptlang.org/)
+- [Vite](https://vite.dev/)
+- [Vitest](https://vitest.dev/)
+- [ESLint](https://eslint.org/)
+- [Prettier](https://prettier.io/)

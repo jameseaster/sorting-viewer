@@ -18,12 +18,10 @@ export const THEMES: { [key: string]: { [key: string]: string } } = {
   DARK: {
     name: "dark",
     icon: "pi pi-sun",
-    file: "bootstrap4-dark-blue",
   },
   LIGHT: {
     name: "light",
     icon: "pi pi-moon",
-    file: "bootstrap4-light-blue",
   },
 };
 
@@ -75,43 +73,22 @@ export const ALGO_EMITS: string[] = [
  */
 export const COLORS: { [key: string]: string } = {
   // MAIN
-  PRIMARY: "var(--primary-color)",
-  COMPARE: "var(--teal-500)",
-  SORTED: "var(--purple-400)",
-  PRIMARY_LIGHT: "var(--primary-200)",
-  BG_COLOR: "var(--surface-a)",
+  PRIMARY: "var(--p-primary-color)",
+  COMPARE: "var(--p-teal-500)",
+  SORTED: "var(--p-purple-400)",
+  PRIMARY_LIGHT: "var(--p-primary-200)",
+  BG_COLOR: "var(--p-content-background)",
   // OTHERS
-  PINK: "var(--pink-300)",
-  RED: "var(--red-300)",
-  ORANGE: "var(--orange-300)",
-  YELLOW: "var(--yellow-300)",
-  GREEN: "var(--green-200)",
-  BLUE: "var(--blue-300)",
-  CYAN: "var(--cyan-400)",
-  INDIGO: "var(--indigo-200)",
-  GRAY: "var(--bluegray-600)",
-  TEAL: "var(--teal-200)",
-};
-
-// TODO: Switch to these when updating theme
-export const COLORS_DARK: { [key: string]: string } = {
-  // MAIN
-  PRIMARY: "#8dd0ff",
-  COMPARE: "#20c997",
-  SORTED: "#8a66cd",
-  PRIMARY_LIGHT: "#ceebff",
-  BG_COLOR: "#2a323d",
-  // OTHERS
-  PINK: "#e681b3",
-  RED: "#e9828c",
-  ORANGE: "#feaf6d",
-  YELLOW: "#ffd965",
-  GREEN: "#9ccbb5",
-  BLUE: "#69a5fe",
-  CYAN: "#3bd4f3",
-  INDIGO: "#bd98f9",
-  GRAY: "#69798e",
-  TEAL: "#9fe8d2",
+  PINK: "var(--p-pink-300)",
+  RED: "var(--p-red-300)",
+  ORANGE: "var(--p-orange-300)",
+  YELLOW: "var(--p-yellow-300)",
+  GREEN: "var(--p-green-200)",
+  BLUE: "var(--p-blue-300)",
+  CYAN: "var(--p-cyan-400)",
+  INDIGO: "var(--p-indigo-200)",
+  GRAY: "var(--p-slate-600)",
+  TEAL: "var(--p-teal-200)",
 };
 
 /**

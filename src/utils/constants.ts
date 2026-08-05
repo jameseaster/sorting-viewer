@@ -9,7 +9,7 @@ export const TITLE = "Sorting Viewer";
 /**
  * Number of bars to initialize app with
  */
-export const INITIAL_BAR_COUNT = 25;
+export const INITIAL_BAR_COUNT = 60;
 
 /**
  * PrimeVue app themes

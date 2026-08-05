@@ -25,7 +25,7 @@ const selectionSort = async (collection: Bar[]) => {
         smallestIdx = i;
         // Highlight the new smallest with gold
         const { value: iValue } = collection[i];
-        collection[i] = { value: iValue, color: "var(--yellow-300" };
+        collection[i] = { value: iValue, color: COLORS.YELLOW };
       }
 
       if (smallestIdx !== i) {

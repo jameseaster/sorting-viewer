@@ -7,7 +7,7 @@
 
     <!-- Algorithm Selector -->
     <div class="dropdown-container">
-      <Dropdown
+      <Select
         v-model="selected"
         class="dropdown"
         :options="options"

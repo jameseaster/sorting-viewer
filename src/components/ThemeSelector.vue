@@ -11,36 +11,19 @@
 
 <script setup lang="ts">
 // Imports
+import { ref } from "vue";
 import { THEMES } from "@/utils/constants";
-import { ref, onMounted } from "vue";
-import { manuallyUpdateTheme } from "@/utils/helpers";
 
-// State
-const icon = ref("");
-const theme = ref("");
-const dark = ref(THEMES.DARK);
-const light = ref(THEMES.LIGHT);
+// State: the app starts in light mode with no ".dark" class on the root.
+const isDark = ref(false);
+const icon = ref(THEMES.LIGHT.icon);
 
-// Start in light mode
-onMounted(() => toLight());
-
-// Update local theme name and icon to light
-const toLight = () => {
-  theme.value = light.value.name;
-  icon.value = light.value.icon;
-};
-
-// Update local theme name and icon to dark
-const toDark = () => {
-  theme.value = dark.value.name;
-  icon.value = dark.value.icon;
-};
-
+// PrimeVue's darkModeSelector watches for a ".dark" class on the root element,
+// so toggling that class is all it takes to flip the whole UI theme.
 const toggleTheme = () => {
-  const isLight = theme.value === light.value.name;
-  const updateThemeVariables = isLight ? toDark : toLight;
-  manuallyUpdateTheme(isLight);
-  updateThemeVariables();
+  isDark.value = !isDark.value;
+  document.documentElement.classList.toggle("dark", isDark.value);
+  icon.value = isDark.value ? THEMES.DARK.icon : THEMES.LIGHT.icon;
 };
 </script>
 

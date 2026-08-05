@@ -16,8 +16,9 @@
     "test:run": "vitest run --passWithNoTests"
   },
   "dependencies": {
-    "primeicons": "^6.0.1",
-    "primevue": "^3.25.0",
+    "@primevue/themes": "^4.5.4",
+    "primeicons": "^8.0.0",
+    "primevue": "^4.5.5",
     "vue": "^3.5.40"
   },
   "devDependencies": {
